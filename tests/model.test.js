@@ -96,3 +96,19 @@ console.log("ok")
   assert.strictEqual(M.errorKey("Some system message"), null)
   console.log("error keys ok")
 }
+// a hotplug internal disk on btrfs, where MOUNTPOINT shows one subvolume only
+{
+  const btrfs = JSON.stringify({ blockdevices: [
+    { name: "sda", path: "/dev/sda", type: "disk", tran: "sata", hotplug: true, size: 500e9,
+      children: [{ name: "sda2", path: "/dev/sda2", type: "part", fstype: "btrfs", size: 499e9,
+        mountpoint: "/var/log", mountpoints: ["/var/log", "/", "/home", "/var/cache/pacman/pkg"] }] },
+    { name: "sdb", path: "/dev/sdb", type: "disk", tran: "sata", hotplug: true, size: 500e9,
+      children: [{ name: "sdb1", path: "/dev/sdb1", type: "part", fstype: "btrfs", size: 499e9,
+        mountpoint: "/var/log", mountpoints: [null] }] },
+    { name: "sdc", path: "/dev/sdc", type: "disk", tran: "usb", rm: true, hotplug: true, size: 32e9,
+      children: [{ name: "sdc1", path: "/dev/sdc1", type: "part", fstype: "exfat", size: 32e9,
+        mountpoint: "/run/media/u/STICK", mountpoints: ["/run/media/u/STICK"] }] }
+  ]})
+  assert.deepStrictEqual(M.parseDrives(btrfs).map(d => d.name), ["sdc"])
+  console.log("system disks ok")
+}

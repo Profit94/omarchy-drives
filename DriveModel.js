@@ -2,8 +2,9 @@
 
 // Pure helpers for the drives widget. Kept free of QML so tests can run in node.
 
-var LSBLK_COLUMNS = "NAME,PATH,TYPE,TRAN,RM,HOTPLUG,ROTA,SIZE,FSTYPE,LABEL,MOUNTPOINT,FSUSED,FSSIZE,MODEL,VENDOR"
+var LSBLK_COLUMNS = "NAME,PATH,TYPE,TRAN,RM,HOTPLUG,ROTA,SIZE,FSTYPE,LABEL,MOUNTPOINT,MOUNTPOINTS,FSUSED,FSSIZE,MODEL,VENDOR"
 var SYSTEM_MOUNTS = ["/", "/boot", "/boot/efi", "/efi", "/home", "/usr", "/var", "[SWAP]"]
+var SYSTEM_PREFIXES = ["/boot/", "/usr/", "/var/"]
 
 function clean(value, limit) {
   if (value === null || value === undefined) return ""
@@ -21,9 +22,22 @@ function flatten(node, out) {
   return out
 }
 
+function isSystemMount(mp) {
+  if (typeof mp !== "string" || mp === "") return false
+  if (SYSTEM_MOUNTS.indexOf(mp) >= 0) return true
+  for (var i = 0; i < SYSTEM_PREFIXES.length; i++)
+    if (mp.indexOf(SYSTEM_PREFIXES[i]) === 0) return true
+  return false
+}
+
+// MOUNTPOINT holds only one of a filesystem's mount points: on btrfs that is
+// whichever subvolume lsblk picks (/var/log, say), so every one in
+// MOUNTPOINTS is checked too.
 function isSystemDisk(nodes) {
-  for (var i = 0; i < nodes.length; i++)
-    if (SYSTEM_MOUNTS.indexOf(nodes[i].mountpoint) >= 0) return true
+  for (var i = 0; i < nodes.length; i++) {
+    var all = [nodes[i].mountpoint].concat(nodes[i].mountpoints || [])
+    for (var j = 0; j < all.length; j++) if (isSystemMount(all[j])) return true
+  }
   return false
 }
 
