@@ -87,7 +87,7 @@ holders() {
     | sort -u | head -n 4 | paste -sd, | sed 's/,/, /g'
 }
 
-FILE_MANAGERS='nautilus nemo thunar Thunar dolphin pcmanfm pcmanfm-qt caja'
+FILE_MANAGERS='nautilus nemo thunar Thunar dolphin pcmanfm pcmanfm-qt caja folio'
 
 # Folders under the mount that a process has open. A file manager keeps one
 # open for each folder it shows, so this says what its windows display
