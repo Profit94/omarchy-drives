@@ -418,6 +418,8 @@ Panel {
   function failed(action, d, reason) {
     // Not a failure: Omarchy's password prompt is up for an encrypted volume.
     if (DriveModel.isUnlocking(reason)) { awaitUnlock(d, action === "open"); return }
+    // The open panel would cover the notification, which shows in the same corner.
+    if (opened) close()
     var e = DriveModel.errorKey(reason)
     var why = e ? strings.t(e.key).arg(e.arg) : String(reason || "")
     notify(strings.t("failed." + action).arg(d.title), why, notifyIcon("warning", d), "critical")
