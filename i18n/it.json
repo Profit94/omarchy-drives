@@ -36,5 +36,10 @@
   "err.busyBy": "L’unità è in uso da parte di %1. Chiudilo e riprova.",
   "err.notAuthorized": "Non autorizzato.",
   "err.mountFailed": "Impossibile montare l’unità.",
-  "err.notDevice": "L’unità non è più collegata."
+  "err.notDevice": "L’unità non è più collegata.",
+  "err.cancelled": "La richiesta della password è stata annullata.",
+  "err.lockNotAuthorized": "Il volume cifrato è stato sbloccato fuori dalla tua sessione, quindi per bloccarlo serve un amministratore.",
+  "err.lockUnmanaged": "Il volume cifrato è stato aperto da un'altra app, come VeraCrypt. Chiudilo lì e riprova.",
+  "err.lvmActive": "Il volume cifrato ha ancora volumi LVM attivi (%1). Disattivali e riprova.",
+  "err.locked": "Questo volume è cifrato e bloccato. Sbloccalo prima, poi riprova."
 }

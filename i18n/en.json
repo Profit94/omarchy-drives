@@ -35,5 +35,10 @@
   "err.busyBy": "The drive is in use by %1. Close it and try again.",
   "err.notAuthorized": "Not authorized.",
   "err.mountFailed": "The drive could not be mounted.",
-  "err.notDevice": "The drive is no longer connected."
+  "err.notDevice": "The drive is no longer connected.",
+  "err.cancelled": "The password prompt was cancelled.",
+  "err.lockNotAuthorized": "The encrypted volume was unlocked outside your session, so locking it needs an administrator.",
+  "err.lockUnmanaged": "The encrypted volume was opened by another app, such as VeraCrypt. Close it there and try again.",
+  "err.lvmActive": "The encrypted volume still has active LVM volumes (%1). Deactivate them and try again.",
+  "err.locked": "This volume is encrypted and locked. Unlock it first, then try again."
 }

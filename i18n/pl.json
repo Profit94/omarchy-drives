@@ -37,5 +37,10 @@
   "err.busyBy": "Dysk jest używany przez %1. Zamknij go i spróbuj ponownie.",
   "err.notAuthorized": "Brak uprawnień.",
   "err.mountFailed": "Nie można zamontować dysku.",
-  "err.notDevice": "Dysk nie jest już podłączony."
+  "err.notDevice": "Dysk nie jest już podłączony.",
+  "err.cancelled": "Anulowano prośbę o hasło.",
+  "err.lockNotAuthorized": "Zaszyfrowany wolumin odblokowano poza Twoją sesją, więc jego zablokowanie wymaga administratora.",
+  "err.lockUnmanaged": "Zaszyfrowany wolumin otworzyła inna aplikacja, np. VeraCrypt. Zamknij go tam i spróbuj ponownie.",
+  "err.lvmActive": "Zaszyfrowany wolumin nadal ma aktywne woluminy LVM (%1). Dezaktywuj je i spróbuj ponownie.",
+  "err.locked": "Ten wolumin jest zaszyfrowany i zablokowany. Najpierw go odblokuj, a potem spróbuj ponownie."
 }

@@ -34,5 +34,10 @@
   "err.busyBy": "Drive sedang digunakan oleh %1. Tutup lalu coba lagi.",
   "err.notAuthorized": "Tidak diizinkan.",
   "err.mountFailed": "Drive tidak dapat dikaitkan.",
-  "err.notDevice": "Drive tidak lagi tersambung."
+  "err.notDevice": "Drive tidak lagi tersambung.",
+  "err.cancelled": "Permintaan kata sandi dibatalkan.",
+  "err.lockNotAuthorized": "Volume terenkripsi dibuka di luar sesi Anda, jadi menguncinya memerlukan administrator.",
+  "err.lockUnmanaged": "Volume terenkripsi dibuka oleh aplikasi lain, seperti VeraCrypt. Tutup di sana lalu coba lagi.",
+  "err.lvmActive": "Volume terenkripsi masih memiliki volume LVM aktif (%1). Nonaktifkan lalu coba lagi.",
+  "err.locked": "Volume ini terenkripsi dan terkunci. Buka kuncinya dulu, lalu coba lagi."
 }

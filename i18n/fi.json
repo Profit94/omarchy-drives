@@ -35,5 +35,10 @@
   "err.busyBy": "Asemaa käyttää %1. Sulje se ja yritä uudelleen.",
   "err.notAuthorized": "Ei oikeuksia.",
   "err.mountFailed": "Asemaa ei voitu liittää.",
-  "err.notDevice": "Asema ei ole enää yhdistettynä."
+  "err.notDevice": "Asema ei ole enää yhdistettynä.",
+  "err.cancelled": "Salasanakysely peruttiin.",
+  "err.lockNotAuthorized": "Salattu taltio avattiin istuntosi ulkopuolella, joten sen lukitseminen vaatii ylläpitäjän.",
+  "err.lockUnmanaged": "Salatun taltion avasi toinen sovellus, kuten VeraCrypt. Sulje se siellä ja yritä uudelleen.",
+  "err.lvmActive": "Salatussa taltiossa on yhä aktiivisia LVM-taltioita (%1). Poista ne käytöstä ja yritä uudelleen.",
+  "err.locked": "Tämä taltio on salattu ja lukittu. Avaa se ensin ja yritä uudelleen."
 }

@@ -2,8 +2,9 @@
 
 // Pure helpers for the drives widget. Kept free of QML so tests can run in node.
 
-var LSBLK_COLUMNS = "NAME,PATH,TYPE,TRAN,RM,HOTPLUG,ROTA,SIZE,FSTYPE,LABEL,MOUNTPOINT,FSUSED,FSSIZE,MODEL,VENDOR"
+var LSBLK_COLUMNS = "NAME,PATH,TYPE,TRAN,RM,HOTPLUG,ROTA,SIZE,FSTYPE,LABEL,MOUNTPOINT,MOUNTPOINTS,FSUSED,FSSIZE,MODEL,VENDOR"
 var SYSTEM_MOUNTS = ["/", "/boot", "/boot/efi", "/efi", "/home", "/usr", "/var", "[SWAP]"]
+var SYSTEM_PREFIXES = ["/boot/", "/usr/", "/var/"]
 
 function clean(value, limit) {
   if (value === null || value === undefined) return ""
@@ -21,9 +22,22 @@ function flatten(node, out) {
   return out
 }
 
+function isSystemMount(mp) {
+  if (typeof mp !== "string" || mp === "") return false
+  if (SYSTEM_MOUNTS.indexOf(mp) >= 0) return true
+  for (var i = 0; i < SYSTEM_PREFIXES.length; i++)
+    if (mp.indexOf(SYSTEM_PREFIXES[i]) === 0) return true
+  return false
+}
+
+// MOUNTPOINT holds only one of a filesystem's mount points: on btrfs that is
+// whichever subvolume lsblk picks (/var/log, say), so every one in
+// MOUNTPOINTS is checked too.
 function isSystemDisk(nodes) {
-  for (var i = 0; i < nodes.length; i++)
-    if (SYSTEM_MOUNTS.indexOf(nodes[i].mountpoint) >= 0) return true
+  for (var i = 0; i < nodes.length; i++) {
+    var all = [nodes[i].mountpoint].concat(nodes[i].mountpoints || [])
+    for (var j = 0; j < all.length; j++) if (isSystemMount(all[j])) return true
+  }
   return false
 }
 
@@ -115,9 +129,21 @@ function formatBytes(bytes, formatNumber) {
 function errorKey(reason) {
   var r = String(reason || "")
   if (r.indexOf("E:busy-by:") === 0) return { key: "err.busyBy", arg: clean(r.slice(10), 120) }
+  if (r.indexOf("E:lvm-active:") === 0) return { key: "err.lvmActive", arg: clean(r.slice(13), 120) }
   var map = { "E:busy": "err.busy", "E:not-authorized": "err.notAuthorized",
-              "E:mount-failed": "err.mountFailed", "E:not-device": "err.notDevice" }
+              "E:mount-failed": "err.mountFailed", "E:not-device": "err.notDevice",
+              "E:cancelled": "err.cancelled", "E:lock-not-authorized": "err.lockNotAuthorized",
+              "E:lock-unmanaged": "err.lockUnmanaged", "E:locked": "err.locked" }
   return map[r] ? { key: map[r], arg: "" } : null
+}
+
+// bin/drive-action asked Omarchy to prompt for a volume's password.
+function isUnlocking(reason) { return String(reason || "") === "E:unlocking" }
+
+// A locked encrypted volume: once unlocked, lsblk shows its cleartext device
+// on top, so the container is no longer a leaf and not listed as a part.
+function isLocked(part) {
+  return !!part && !part.mountpoint && (part.fstype === "crypto_LUKS" || part.fstype === "BitLocker")
 }
 
 function usageFraction(part) {
@@ -303,9 +329,11 @@ function notifyFillSteps(n) {
   return Math.max(1, Math.floor((n - 2 * m - 9 * m) / m))
 }
 
-function validDevice(path) { return /^\/dev\/[A-Za-z0-9._-]+$/.test(String(path || "")) }
+// A device node: /dev/sdb1, or an unlocked encrypted volume or LVM volume
+// under /dev/mapper. One name, never a path that climbs (".").
+function validDevice(path) { return /^\/dev\/(mapper\/)?[A-Za-z0-9_-][A-Za-z0-9._-]*$/.test(String(path || "")) }
 
 if (typeof module !== "undefined") module.exports = {
   parseDrives: parseDrives, primaryPart: primaryPart, mountedParts: mountedParts,
-  formatBytes: formatBytes, usageFraction: usageFraction, diff: diff, validDevice: validDevice, kindOf: kindOf, errorKey: errorKey, usageLevel: usageLevel, parsePalette: parsePalette, levelPalette: levelPalette, hexToHsl: hexToHsl, stripLayout: stripLayout, notifyIconSvg: notifyIconSvg, notifyFillSteps: notifyFillSteps
+  formatBytes: formatBytes, usageFraction: usageFraction, diff: diff, validDevice: validDevice, kindOf: kindOf, errorKey: errorKey, isUnlocking: isUnlocking, isLocked: isLocked, usageLevel: usageLevel, parsePalette: parsePalette, levelPalette: levelPalette, hexToHsl: hexToHsl, stripLayout: stripLayout, notifyIconSvg: notifyIconSvg, notifyFillSteps: notifyFillSteps
 }

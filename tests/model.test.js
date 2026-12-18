@@ -29,6 +29,11 @@ assert.strictEqual(d.newMounts.length, 1)
 assert.strictEqual(M.diff(drives, []).removed.length, 2)
 assert.ok(M.validDevice("/dev/sdb1"))
 assert.ok(!M.validDevice("/dev/sdb1; rm -rf ~"))
+assert.ok(M.validDevice("/dev/mapper/luks-f396ee95-1e38-4e71-b62e-92d83e476b42"))
+assert.ok(M.validDevice("/dev/mapper/vg-root"))
+assert.ok(!M.validDevice("/dev/mapper/../sda"))
+assert.ok(!M.validDevice("/dev/../etc/passwd"))
+assert.ok(!M.validDevice("/dev/mapper/a/b"))
 assert.strictEqual(M.kindOf({ name: "nvme1n1", tran: "nvme" }), "nvme")
 assert.strictEqual(M.usageLevel(0.35), "ok")
 assert.strictEqual(M.usageLevel(0.75), "warn")
@@ -85,4 +90,49 @@ console.log("ok")
   }
   assert.ok(M.hexToHsl(M.levelPalette('mode = "light"\ngreen = "#3a3a3a"').ok).l < 0.5, "darker on light themes")
   console.log("level palette ok")
+}
+// error codes from bin/drive-action, encrypted volumes included
+{
+  assert.deepStrictEqual(M.errorKey("E:busy-by:nvim, bash"), { key: "err.busyBy", arg: "nvim, bash" })
+  assert.deepStrictEqual(M.errorKey("E:lvm-active:vg-root, vg-home"), { key: "err.lvmActive", arg: "vg-root, vg-home" })
+  assert.strictEqual(M.errorKey("E:cancelled").key, "err.cancelled")
+  assert.strictEqual(M.errorKey("E:lock-not-authorized").key, "err.lockNotAuthorized")
+  assert.strictEqual(M.errorKey("E:lock-unmanaged").key, "err.lockUnmanaged")
+  assert.strictEqual(M.errorKey("Some system message"), null)
+  console.log("error keys ok")
+}
+// a hotplug internal disk on btrfs, where MOUNTPOINT shows one subvolume only
+{
+  const btrfs = JSON.stringify({ blockdevices: [
+    { name: "sda", path: "/dev/sda", type: "disk", tran: "sata", hotplug: true, size: 500e9,
+      children: [{ name: "sda2", path: "/dev/sda2", type: "part", fstype: "btrfs", size: 499e9,
+        mountpoint: "/var/log", mountpoints: ["/var/log", "/", "/home", "/var/cache/pacman/pkg"] }] },
+    { name: "sdb", path: "/dev/sdb", type: "disk", tran: "sata", hotplug: true, size: 500e9,
+      children: [{ name: "sdb1", path: "/dev/sdb1", type: "part", fstype: "btrfs", size: 499e9,
+        mountpoint: "/var/log", mountpoints: [null] }] },
+    { name: "sdc", path: "/dev/sdc", type: "disk", tran: "usb", rm: true, hotplug: true, size: 32e9,
+      children: [{ name: "sdc1", path: "/dev/sdc1", type: "part", fstype: "exfat", size: 32e9,
+        mountpoint: "/run/media/u/STICK", mountpoints: ["/run/media/u/STICK"] }] }
+  ]})
+  assert.deepStrictEqual(M.parseDrives(btrfs).map(d => d.name), ["sdc"])
+  console.log("system disks ok")
+}
+// locked encrypted volumes go to Omarchy's password prompt
+{
+  assert.ok(M.isUnlocking("E:unlocking"))
+  assert.ok(!M.isUnlocking("E:locked"))
+  assert.strictEqual(M.errorKey("E:locked").key, "err.locked")
+  assert.ok(M.isLocked({ fstype: "crypto_LUKS", mountpoint: "" }))
+  assert.ok(M.isLocked({ fstype: "BitLocker", mountpoint: "" }))
+  assert.ok(!M.isLocked({ fstype: "ext4", mountpoint: "" }))
+  const locked = M.parseDrives(JSON.stringify({ blockdevices: [
+    { name: "sdc", path: "/dev/sdc", type: "disk", tran: "usb", rm: true, hotplug: true, size: 32e9,
+      children: [{ name: "sdc1", path: "/dev/sdc1", type: "part", fstype: "crypto_LUKS", size: 32e9 }] }] }))
+  assert.ok(M.isLocked(locked[0].parts[0]))
+  const open = M.parseDrives(JSON.stringify({ blockdevices: [
+    { name: "sdc", path: "/dev/sdc", type: "disk", tran: "usb", rm: true, hotplug: true, size: 32e9,
+      children: [{ name: "sdc1", path: "/dev/sdc1", type: "part", fstype: "crypto_LUKS", size: 32e9,
+        children: [{ name: "luks-1", path: "/dev/mapper/luks-1", type: "crypt", fstype: "ext4", size: 32e9 }] }] }] }))
+  assert.deepStrictEqual(open[0].parts.map(p => p.name), ["luks-1"])
+  console.log("locked volumes ok")
 }
