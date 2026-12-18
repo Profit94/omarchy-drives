@@ -34,5 +34,9 @@
   "err.busyBy": "%1에서 드라이브를 사용 중입니다. 닫고 다시 시도하세요.",
   "err.notAuthorized": "권한이 없습니다.",
   "err.mountFailed": "드라이브를 마운트할 수 없습니다.",
-  "err.notDevice": "드라이브가 더 이상 연결되어 있지 않습니다."
+  "err.notDevice": "드라이브가 더 이상 연결되어 있지 않습니다.",
+  "err.cancelled": "암호 입력이 취소되었습니다.",
+  "err.lockNotAuthorized": "암호화된 볼륨이 현재 세션 밖에서 잠금 해제되어 잠그려면 관리자가 필요합니다.",
+  "err.lockUnmanaged": "암호화된 볼륨을 VeraCrypt 같은 다른 앱이 열었습니다. 그 앱에서 닫은 후 다시 시도하세요.",
+  "err.lvmActive": "암호화된 볼륨에 아직 활성 LVM 볼륨이 있습니다(%1). 비활성화한 후 다시 시도하세요."
 }

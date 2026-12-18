@@ -36,5 +36,9 @@
   "err.busyBy": "Disku izmanto %1. Aizveriet to un mēģiniet vēlreiz.",
   "err.notAuthorized": "Nav atļauts.",
   "err.mountFailed": "Disku neizdevās montēt.",
-  "err.notDevice": "Disks vairs nav pievienots."
+  "err.notDevice": "Disks vairs nav pievienots.",
+  "err.cancelled": "Paroles pieprasījums tika atcelts.",
+  "err.lockNotAuthorized": "Šifrētais sējums tika atslēgts ārpus jūsu sesijas, tāpēc tā aizslēgšanai nepieciešams administrators.",
+  "err.lockUnmanaged": "Šifrēto sējumu atvēra cita lietotne, piemēram, VeraCrypt. Aizveriet to tur un mēģiniet vēlreiz.",
+  "err.lvmActive": "Šifrētajā sējumā joprojām ir aktīvi LVM sējumi (%1). Deaktivizējiet tos un mēģiniet vēlreiz."
 }

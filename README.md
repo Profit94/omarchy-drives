@@ -45,7 +45,7 @@ This removes the plugin and its bar placement. Your other Omarchy settings are l
 ## What it does
 
 - **Attach.** The icon appears the moment a USB storage device is plugged in, with its light blinking while a hard drive spins up. The drive is mounted and opened in your file manager as soon as it is ready, and you get a notification.
-- **Eject.** If a file manager still has a folder open on the drive (a background tab, or a window you moved elsewhere), the drive is detached anyway: with only folders open there is nothing unsaved, and the file manager moves home. Any other program, or an open file, stops the eject and the notification names it. When a drive is ejected, the bar icon hops a pixel and drops out through the bottom of the bar with a short pixel exhaust, about 0.7 s, then comes back if other drives are still attached. File manager windows showing the drive are closed first, because they keep it busy. The drive is then unmounted and powered off. If another app still holds it, the notification says which one.
+- **Eject.** If a file manager still has a folder open on the drive (a background tab, or a window you moved elsewhere), the drive is detached anyway: with only folders open there is nothing unsaved, and the file manager moves home. Any other program, or an open file, stops the eject and the notification names it. When a drive is ejected, the bar icon hops a pixel and drops out through the bottom of the bar with a short pixel exhaust, about 0.7 s, then comes back if other drives are still attached. File manager windows showing the drive are closed first, because they keep it busy. The drive is then unmounted, any encrypted volume on it (LUKS, BitLocker or VeraCrypt) is locked, and the drive is powered off. This also finishes a drive whose volume was unmounted elsewhere but left unlocked. If another app still holds it, the notification says which one; if a volume can't be locked (it was unlocked outside your session, opened by another app such as VeraCrypt, or holds active LVM volumes), the notification says that instead.
 - **Removal.** A notification tells you when a drive can be unplugged, and warns you if one was pulled out while still in use.
 - **Pixel-sharp.** Outlines, text and the icon are snapped to whole screen pixels at any display scale, including fractional ones such as 1.25×.
 
@@ -92,6 +92,7 @@ Omarchy, plus tools it already installs: udisks2, util-linux, systemd, glib2 (`g
 ```bash
 node tests/model.test.js
 node tests/i18n.test.js
+node tests/eject.test.js
 ```
 
 ## License

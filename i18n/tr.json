@@ -35,5 +35,9 @@
   "err.busyBy": "Sürücü %1 tarafından kullanılıyor. Kapatıp yeniden deneyin.",
   "err.notAuthorized": "Yetki yok.",
   "err.mountFailed": "Sürücü bağlanamadı.",
-  "err.notDevice": "Sürücü artık bağlı değil."
+  "err.notDevice": "Sürücü artık bağlı değil.",
+  "err.cancelled": "Parola isteği iptal edildi.",
+  "err.lockNotAuthorized": "Şifreli birim oturumunuzun dışında açıldı, bu yüzden kilitlemek için yönetici gerekiyor.",
+  "err.lockUnmanaged": "Şifreli birim VeraCrypt gibi başka bir uygulama tarafından açıldı. Orada kapatıp yeniden deneyin.",
+  "err.lvmActive": "Şifreli birimde hâlâ etkin LVM birimleri var (%1). Bunları devre dışı bırakıp yeniden deneyin."
 }

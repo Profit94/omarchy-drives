@@ -35,5 +35,9 @@
   "err.busyBy": "Diski inatumiwa na %1. Ifunge kisha ujaribu tena.",
   "err.notAuthorized": "Hairuhusiwi.",
   "err.mountFailed": "Imeshindwa kupachika diski.",
-  "err.notDevice": "Diski haijaunganishwa tena."
+  "err.notDevice": "Diski haijaunganishwa tena.",
+  "err.cancelled": "Ombi la nenosiri limeghairiwa.",
+  "err.lockNotAuthorized": "Juzuu iliyosimbwa ilifunguliwa nje ya kipindi chako, kwa hivyo kuifunga kunahitaji msimamizi.",
+  "err.lockUnmanaged": "Juzuu iliyosimbwa ilifunguliwa na programu nyingine, kama VeraCrypt. Ifunge huko kisha ujaribu tena.",
+  "err.lvmActive": "Juzuu iliyosimbwa bado ina juzuu za LVM zinazotumika (%1). Zizime kisha ujaribu tena."
 }

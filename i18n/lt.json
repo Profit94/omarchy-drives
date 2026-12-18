@@ -36,5 +36,9 @@
   "err.busyBy": "Diską naudoja %1. Užverkite jį ir bandykite dar kartą.",
   "err.notAuthorized": "Neleidžiama.",
   "err.mountFailed": "Nepavyko prijungti disko.",
-  "err.notDevice": "Diskas nebeprijungtas."
+  "err.notDevice": "Diskas nebeprijungtas.",
+  "err.cancelled": "Slaptažodžio užklausa atšaukta.",
+  "err.lockNotAuthorized": "Šifruotas tomas atrakintas ne jūsų seanse, todėl jam užrakinti reikia administratoriaus.",
+  "err.lockUnmanaged": "Šifruotą tomą atidarė kita programa, pvz., VeraCrypt. Uždarykite jį ten ir bandykite dar kartą.",
+  "err.lvmActive": "Šifruotame tome vis dar yra aktyvių LVM tomų (%1). Išjunkite juos ir bandykite dar kartą."
 }

@@ -115,8 +115,11 @@ function formatBytes(bytes, formatNumber) {
 function errorKey(reason) {
   var r = String(reason || "")
   if (r.indexOf("E:busy-by:") === 0) return { key: "err.busyBy", arg: clean(r.slice(10), 120) }
+  if (r.indexOf("E:lvm-active:") === 0) return { key: "err.lvmActive", arg: clean(r.slice(13), 120) }
   var map = { "E:busy": "err.busy", "E:not-authorized": "err.notAuthorized",
-              "E:mount-failed": "err.mountFailed", "E:not-device": "err.notDevice" }
+              "E:mount-failed": "err.mountFailed", "E:not-device": "err.notDevice",
+              "E:cancelled": "err.cancelled", "E:lock-not-authorized": "err.lockNotAuthorized",
+              "E:lock-unmanaged": "err.lockUnmanaged" }
   return map[r] ? { key: map[r], arg: "" } : null
 }
 

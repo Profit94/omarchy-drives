@@ -86,3 +86,13 @@ console.log("ok")
   assert.ok(M.hexToHsl(M.levelPalette('mode = "light"\ngreen = "#3a3a3a"').ok).l < 0.5, "darker on light themes")
   console.log("level palette ok")
 }
+// error codes from bin/drive-action, encrypted volumes included
+{
+  assert.deepStrictEqual(M.errorKey("E:busy-by:nvim, bash"), { key: "err.busyBy", arg: "nvim, bash" })
+  assert.deepStrictEqual(M.errorKey("E:lvm-active:vg-root, vg-home"), { key: "err.lvmActive", arg: "vg-root, vg-home" })
+  assert.strictEqual(M.errorKey("E:cancelled").key, "err.cancelled")
+  assert.strictEqual(M.errorKey("E:lock-not-authorized").key, "err.lockNotAuthorized")
+  assert.strictEqual(M.errorKey("E:lock-unmanaged").key, "err.lockUnmanaged")
+  assert.strictEqual(M.errorKey("Some system message"), null)
+  console.log("error keys ok")
+}

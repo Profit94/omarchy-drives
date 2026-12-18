@@ -36,5 +36,9 @@
   "err.busyBy": "Le disque est utilisé par %1. Fermez-le et réessayez.",
   "err.notAuthorized": "Non autorisé.",
   "err.mountFailed": "Impossible de monter le disque.",
-  "err.notDevice": "Le disque n’est plus connecté."
+  "err.notDevice": "Le disque n’est plus connecté.",
+  "err.cancelled": "La demande de mot de passe a été annulée.",
+  "err.lockNotAuthorized": "Le volume chiffré a été déverrouillé hors de votre session, son verrouillage nécessite donc un administrateur.",
+  "err.lockUnmanaged": "Le volume chiffré a été ouvert par une autre application, comme VeraCrypt. Fermez-le là-bas et réessayez.",
+  "err.lvmActive": "Le volume chiffré contient encore des volumes LVM actifs (%1). Désactivez-les et réessayez."
 }

@@ -37,5 +37,9 @@
   "err.busyBy": "Pogon uporablja %1. Zaprite ga in poskusite znova.",
   "err.notAuthorized": "Ni dovoljeno.",
   "err.mountFailed": "Pogona ni mogoče priklopiti.",
-  "err.notDevice": "Pogon ni več priključen."
+  "err.notDevice": "Pogon ni več priključen.",
+  "err.cancelled": "Poziv za geslo je bil preklican.",
+  "err.lockNotAuthorized": "Šifrirani nosilec je bil odklenjen zunaj vaše seje, zato je za zaklepanje potreben skrbnik.",
+  "err.lockUnmanaged": "Šifrirani nosilec je odprla druga aplikacija, na primer VeraCrypt. Zaprite ga tam in poskusite znova.",
+  "err.lvmActive": "Šifrirani nosilec ima še aktivne nosilce LVM (%1). Deaktivirajte jih in poskusite znova."
 }

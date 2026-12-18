@@ -36,5 +36,9 @@
   "err.busyBy": "A unidade está sendo usada por %1. Feche-o e tente novamente.",
   "err.notAuthorized": "Não autorizado.",
   "err.mountFailed": "Não foi possível montar a unidade.",
-  "err.notDevice": "A unidade não está mais conectada."
+  "err.notDevice": "A unidade não está mais conectada.",
+  "err.cancelled": "A solicitação de senha foi cancelada.",
+  "err.lockNotAuthorized": "O volume criptografado foi desbloqueado fora da sua sessão, então bloqueá-lo exige um administrador.",
+  "err.lockUnmanaged": "O volume criptografado foi aberto por outro app, como o VeraCrypt. Feche-o lá e tente novamente.",
+  "err.lvmActive": "O volume criptografado ainda tem volumes LVM ativos (%1). Desative-os e tente novamente."
 }

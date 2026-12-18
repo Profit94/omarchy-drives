@@ -34,5 +34,9 @@
   "err.busyBy": "%1 đang sử dụng ổ đĩa. Hãy đóng nó và thử lại.",
   "err.notAuthorized": "Không được phép.",
   "err.mountFailed": "Không thể gắn kết ổ đĩa.",
-  "err.notDevice": "Ổ đĩa không còn được kết nối."
+  "err.notDevice": "Ổ đĩa không còn được kết nối.",
+  "err.cancelled": "Yêu cầu mật khẩu đã bị hủy.",
+  "err.lockNotAuthorized": "Ổ đĩa mã hóa đã được mở khóa bên ngoài phiên của bạn, nên cần quản trị viên để khóa nó.",
+  "err.lockUnmanaged": "Ổ đĩa mã hóa đang được mở bởi ứng dụng khác, như VeraCrypt. Hãy đóng nó ở đó rồi thử lại.",
+  "err.lvmActive": "Ổ đĩa mã hóa vẫn còn ổ LVM đang hoạt động (%1). Hãy tắt chúng rồi thử lại."
 }

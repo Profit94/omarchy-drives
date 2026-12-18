@@ -35,5 +35,9 @@
   "err.busyBy": "Drevet bruges af %1. Luk det, og prøv igen.",
   "err.notAuthorized": "Ikke tilladt.",
   "err.mountFailed": "Drevet kunne ikke monteres.",
-  "err.notDevice": "Drevet er ikke længere tilsluttet."
+  "err.notDevice": "Drevet er ikke længere tilsluttet.",
+  "err.cancelled": "Adgangskodeprompten blev annulleret.",
+  "err.lockNotAuthorized": "Den krypterede diskenhed blev låst op uden for din session, så det kræver en administrator at låse den.",
+  "err.lockUnmanaged": "Den krypterede diskenhed blev åbnet af et andet program, f.eks. VeraCrypt. Luk den der, og prøv igen.",
+  "err.lvmActive": "Den krypterede diskenhed har stadig aktive LVM-diskenheder (%1). Deaktiver dem, og prøv igen."
 }

@@ -35,5 +35,9 @@
   "err.busyBy": "%1 er að nota drifið. Lokaðu því og reyndu aftur.",
   "err.notAuthorized": "Ekki heimilt.",
   "err.mountFailed": "Ekki tókst að tengja drifið.",
-  "err.notDevice": "Drifið er ekki lengur tengt."
+  "err.notDevice": "Drifið er ekki lengur tengt.",
+  "err.cancelled": "Hætt var við beiðni um lykilorð.",
+  "err.lockNotAuthorized": "Dulkóðaða bindið var opnað utan setunnar þinnar, svo það þarf kerfisstjóra til að læsa því.",
+  "err.lockUnmanaged": "Annað forrit, eins og VeraCrypt, opnaði dulkóðaða bindið. Lokaðu því þar og reyndu aftur.",
+  "err.lvmActive": "Dulkóðaða bindið er enn með virk LVM-bindi (%1). Gerðu þau óvirk og reyndu aftur."
 }

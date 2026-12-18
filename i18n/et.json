@@ -35,5 +35,9 @@
   "err.busyBy": "Ketast kasutab %1. Sulge see ja proovi uuesti.",
   "err.notAuthorized": "Pole lubatud.",
   "err.mountFailed": "Ketast ei õnnestunud haakida.",
-  "err.notDevice": "Ketas pole enam ühendatud."
+  "err.notDevice": "Ketas pole enam ühendatud.",
+  "err.cancelled": "Paroolipäring tühistati.",
+  "err.lockNotAuthorized": "Krüptitud köide avati väljaspool sinu seanssi, seega selle lukustamiseks on vaja administraatorit.",
+  "err.lockUnmanaged": "Krüptitud köite avas teine rakendus, näiteks VeraCrypt. Sulge see seal ja proovi uuesti.",
+  "err.lvmActive": "Krüptitud köites on veel aktiivseid LVM-köiteid (%1). Deaktiveeri need ja proovi uuesti."
 }

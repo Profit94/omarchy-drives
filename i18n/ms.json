@@ -34,5 +34,9 @@
   "err.busyBy": "Pemacu sedang digunakan oleh %1. Tutup dan cuba lagi.",
   "err.notAuthorized": "Tidak dibenarkan.",
   "err.mountFailed": "Pemacu tidak dapat dilekapkan.",
-  "err.notDevice": "Pemacu tidak lagi disambungkan."
+  "err.notDevice": "Pemacu tidak lagi disambungkan.",
+  "err.cancelled": "Permintaan kata laluan dibatalkan.",
+  "err.lockNotAuthorized": "Volum tersulit dibuka di luar sesi anda, jadi menguncinya memerlukan pentadbir.",
+  "err.lockUnmanaged": "Volum tersulit dibuka oleh aplikasi lain, seperti VeraCrypt. Tutupnya di sana dan cuba lagi.",
+  "err.lvmActive": "Volum tersulit masih mempunyai volum LVM aktif (%1). Nyahaktifkannya dan cuba lagi."
 }

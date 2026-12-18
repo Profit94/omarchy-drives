@@ -38,5 +38,9 @@
   "err.busyBy": "Tá %1 ag úsáid an tiomántáin. Dún é agus bain triail eile as.",
   "err.notAuthorized": "Níl cead agat.",
   "err.mountFailed": "Níorbh fhéidir an tiomántán a fheistiú.",
-  "err.notDevice": "Níl an tiomántán ceangailte a thuilleadh."
+  "err.notDevice": "Níl an tiomántán ceangailte a thuilleadh.",
+  "err.cancelled": "Cealaíodh an iarratas ar phasfhocal.",
+  "err.lockNotAuthorized": "Díghlasáladh an t-imleabhar criptithe lasmuigh de do sheisiún, mar sin tá riarthóir ag teastáil chun é a ghlasáil.",
+  "err.lockUnmanaged": "Osclaíodh an t-imleabhar criptithe le haip eile, mar VeraCrypt. Dún ansin é agus bain triail eile as.",
+  "err.lvmActive": "Tá imleabhair LVM ghníomhacha fós san imleabhar criptithe (%1). Díghníomhachtaigh iad agus bain triail eile as."
 }

@@ -2,7 +2,9 @@
 # drive-action <mount|unmount|open|terminal|eject> </dev/node>
 # Prints a mount point on success where one applies. On failure, stderr gets an
 # error code the panel translates (E:busy, E:busy-by:<apps>, E:not-authorized,
-# E:mount-failed, E:not-device), or the system's own message otherwise.
+# E:mount-failed, E:not-device, E:cancelled, E:lock-not-authorized,
+# E:lock-unmanaged, E:lvm-active:<volumes>), or the system's own message
+# otherwise.
 set -uo pipefail
 action=${1:-}
 dev=${2:-}
@@ -15,6 +17,7 @@ mountpoint_of() { lsblk -no MOUNTPOINT -- "$1" 2>/dev/null | sed '/^$/d' | head 
 reason() {
   case $1 in
     *[Bb]usy*) echo "E:busy" ;;
+    *NotAuthorizedDismissed*) echo "E:cancelled" ;;
     *NotAuthorized*|*[Nn]ot\ authorized*) echo "E:not-authorized" ;;
     *) echo "$1" | sed -E 's/^Error [a-z]+ing [^:]*: //; s/^GDBus\.Error:[^:]*: //' | head -c 200 ;;
   esac
@@ -160,6 +163,64 @@ unmount_with_retry() {
   return 1
 }
 
+# Encrypted containers on a disk that are still unlocked, deepest first, one
+# per line. A container is unlocked while lsblk shows a `crypt` mapping on
+# it; unmounting the filesystem inside does not remove that mapping, only
+# `udisksctl lock` does. Keyed on the mapping's TYPE rather than the
+# container's FSTYPE: blkid says crypto_LUKS or BitLocker, and nothing at all
+# for VeraCrypt, yet every dm-crypt mapping is TYPE crypt. Stacked mappings
+# (a VeraCrypt cascade) are locked through the real device underneath.
+unlocked_containers() {
+  local -A type=() parent=() seen=()
+  local rows=() name t pk i c
+  while read -r name t pk; do
+    type[$name]=$t; parent[$name]=${pk:-}; rows+=("$name")
+  done < <(lsblk -nrpo NAME,TYPE,PKNAME -- "$1" 2>/dev/null)
+  for (( i = ${#rows[@]} - 1; i >= 0; i-- )); do
+    [[ ${type[${rows[i]}]} == crypt ]] || continue
+    c=${rows[i]}
+    while [[ -n $c && ${type[$c]:-} == crypt ]]; do c=${parent[$c]:-}; done
+    [[ -n $c && -n ${type[$c]:-} && -z ${seen[$c]:-} ]] || continue
+    seen[$c]=1
+    printf '%s\n' "$c"
+  done
+}
+
+# Is anything still open on top of this container?
+still_unlocked() {
+  lsblk -nro TYPE -- "$1" 2>/dev/null | grep -qx crypt
+}
+
+# Active LVM volumes inside a container hold its mapping open from inside the
+# kernel, so a lock is refused with no process to name. udisksctl cannot
+# deactivate a volume group, so this only names them.
+lvm_volumes() {
+  lsblk -nro NAME,TYPE -- "$1" 2>/dev/null | awk '$2 == "lvm" { print $1 }' \
+    | sort -u | head -n 4 | paste -sd, | sed 's/,/, /g'
+}
+
+# Lock one container, and say in plain words why when that is refused.
+#  - NotAuthorized: udisks lets a user lock without a password only what
+#    they unlocked through udisks; one opened by another user, crypttab or
+#    `cryptsetup open` needs an administrator.
+#  - "not an encrypted device": udisks does not manage it at all, e.g. a
+#    volume opened with the VeraCrypt app.
+lock_container() {
+  local out lvm
+  out=$(udisksctl lock -b "$1" 2>&1 </dev/null) && return 0
+  # Locked meanwhile (by a file manager, say): nothing left to do.
+  still_unlocked "$1" || return 0
+  case $out in
+    *NotAuthorizedDismissed*) echo "E:cancelled" >&2; return 1 ;;
+  esac
+  lvm=$(lvm_volumes "$1")
+  if [[ -n $lvm ]]; then echo "E:lvm-active:$lvm" >&2
+  elif [[ $out == *NotAuthorized* ]]; then echo "E:lock-not-authorized" >&2
+  elif [[ $out == *"not an encrypted device"* ]]; then echo "E:lock-unmanaged" >&2
+  else reason "$out" >&2; fi
+  return 1
+}
+
 case $action in
   mount) ensure_mounted "$dev" ;;
   open)
@@ -173,10 +234,16 @@ case $action in
     printf '%s\n' "$mp" ;;
   unmount) unmount_with_retry "$dev" || exit 1 ;;
   eject)
+    # Deepest first, so a filesystem goes before anything it sits on.
     while read -r node mp; do
       [[ -n ${mp:-} ]] || continue
-      unmount_with_retry "$node" || exit 1
-    done < <(lsblk -nrpo NAME,MOUNTPOINT "$dev")
+      unmount_with_retry "$node" </dev/null || exit 1
+    done < <(lsblk -nrpo NAME,MOUNTPOINT "$dev" | tac)
+    # Then lock every container still unlocked, or power-off refuses the
+    # disk. This also finishes a drive whose filesystem was unmounted by
+    # hand while its container was left open.
+    mapfile -t containers < <(unlocked_containers "$dev")
+    for c in "${containers[@]}"; do lock_container "$c" || exit 1; done
     out=$(udisksctl power-off -b "$dev" 2>&1) || { reason "$out" >&2; exit 1; } ;;
   *) echo "Unknown action" >&2; exit 2 ;;
 esac

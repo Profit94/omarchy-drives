@@ -35,5 +35,9 @@
   "err.busyBy": "Stasjonen brukes av %1. Lukk det og prøv igjen.",
   "err.notAuthorized": "Ikke tillatt.",
   "err.mountFailed": "Kunne ikke montere stasjonen.",
-  "err.notDevice": "Stasjonen er ikke lenger tilkoblet."
+  "err.notDevice": "Stasjonen er ikke lenger tilkoblet.",
+  "err.cancelled": "Passordforespørselen ble avbrutt.",
+  "err.lockNotAuthorized": "Det krypterte volumet ble låst opp utenfor økten din, så det trengs en administrator for å låse det.",
+  "err.lockUnmanaged": "Det krypterte volumet ble åpnet av en annen app, for eksempel VeraCrypt. Lukk det der og prøv igjen.",
+  "err.lvmActive": "Det krypterte volumet har fortsatt aktive LVM-volumer (%1). Deaktiver dem og prøv igjen."
 }

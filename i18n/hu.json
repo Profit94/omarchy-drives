@@ -35,5 +35,9 @@
   "err.busyBy": "A meghajtót a(z) %1 használja. Zárd be, és próbáld újra.",
   "err.notAuthorized": "Nincs jogosultság.",
   "err.mountFailed": "A meghajtót nem sikerült csatolni.",
-  "err.notDevice": "A meghajtó már nincs csatlakoztatva."
+  "err.notDevice": "A meghajtó már nincs csatlakoztatva.",
+  "err.cancelled": "A jelszókérés megszakadt.",
+  "err.lockNotAuthorized": "A titkosított kötetet a munkameneteden kívül oldották fel, ezért a zárolásához rendszergazda kell.",
+  "err.lockUnmanaged": "A titkosított kötetet egy másik alkalmazás nyitotta meg, például a VeraCrypt. Zárd be ott, és próbáld újra.",
+  "err.lvmActive": "A titkosított köteten még vannak aktív LVM-kötetek (%1). Kapcsold ki őket, és próbáld újra."
 }
