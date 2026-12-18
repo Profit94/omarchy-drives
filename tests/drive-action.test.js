@@ -189,6 +189,16 @@ const luks = () => [disk, part("sda2"), crypt("luks-abc", "/dev/sda2", "/run/med
   assert.strictEqual(r.out, "/run/media/u/luks-abc")
   assert.deepStrictEqual(r.unlock, [])
 }
+// An unlocked volume lives under /dev/mapper: unmount and open act on it.
+{
+  const r = act("unmount", "/dev/mapper/luks-abc", [disk, part("sda2", { fs: "crypto_LUKS" }), crypt("luks-abc", "/dev/sda2", "/run/media/u/secret")])
+  assert.ok(r.ok, r.err)
+  assert.deepStrictEqual(r.log, ["unmount /dev/mapper/luks-abc"])
+}
+{
+  const r = act("mount", "/dev/mapper/../sda2", [disk, part("sda2")])
+  assert.strictEqual(r.err, "E:not-device")
+}
 // A plain filesystem mounts as before.
 {
   const r = act("mount", "/dev/sda1", [disk, part("sda1", { fs: "exfat" })])

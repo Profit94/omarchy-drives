@@ -329,7 +329,9 @@ function notifyFillSteps(n) {
   return Math.max(1, Math.floor((n - 2 * m - 9 * m) / m))
 }
 
-function validDevice(path) { return /^\/dev\/[A-Za-z0-9._-]+$/.test(String(path || "")) }
+// A device node: /dev/sdb1, or an unlocked encrypted volume or LVM volume
+// under /dev/mapper. One name, never a path that climbs (".").
+function validDevice(path) { return /^\/dev\/(mapper\/)?[A-Za-z0-9_-][A-Za-z0-9._-]*$/.test(String(path || "")) }
 
 if (typeof module !== "undefined") module.exports = {
   parseDrives: parseDrives, primaryPart: primaryPart, mountedParts: mountedParts,

@@ -9,7 +9,7 @@
 set -uo pipefail
 action=${1:-}
 dev=${2:-}
-[[ $dev =~ ^/dev/[A-Za-z0-9._-]+$ && -b $dev ]] || { echo "E:not-device" >&2; exit 2; }
+[[ $dev =~ ^/dev/(mapper/)?[A-Za-z0-9_-][A-Za-z0-9._-]*$ && -b $dev ]] || { echo "E:not-device" >&2; exit 2; }
 
 # lsblk prints the path literally; findmnt -r escapes spaces as \x20, which
 # broke drives with a space in their name ("My Passport").
