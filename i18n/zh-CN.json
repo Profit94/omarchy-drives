@@ -38,5 +38,6 @@
   "err.cancelled": "密码请求已取消。",
   "err.lockNotAuthorized": "此加密卷是在你的会话之外解锁的，因此锁定它需要管理员权限。",
   "err.lockUnmanaged": "此加密卷已被其他应用（如 VeraCrypt）打开。请在那里关闭后重试。",
-  "err.lvmActive": "此加密卷仍有活动的 LVM 卷（%1）。请停用它们后重试。"
+  "err.lvmActive": "此加密卷仍有活动的 LVM 卷（%1）。请停用它们后重试。",
+  "err.locked": "此卷已加密并锁定。请先解锁，然后重试。"
 }

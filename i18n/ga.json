@@ -42,5 +42,6 @@
   "err.cancelled": "Cealaíodh an iarratas ar phasfhocal.",
   "err.lockNotAuthorized": "Díghlasáladh an t-imleabhar criptithe lasmuigh de do sheisiún, mar sin tá riarthóir ag teastáil chun é a ghlasáil.",
   "err.lockUnmanaged": "Osclaíodh an t-imleabhar criptithe le haip eile, mar VeraCrypt. Dún ansin é agus bain triail eile as.",
-  "err.lvmActive": "Tá imleabhair LVM ghníomhacha fós san imleabhar criptithe (%1). Díghníomhachtaigh iad agus bain triail eile as."
+  "err.lvmActive": "Tá imleabhair LVM ghníomhacha fós san imleabhar criptithe (%1). Díghníomhachtaigh iad agus bain triail eile as.",
+  "err.locked": "Tá an t-imleabhar seo criptithe agus faoi ghlas. Díghlasáil ar dtús é agus bain triail eile as."
 }

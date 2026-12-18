@@ -39,5 +39,6 @@
   "err.cancelled": "Kinansela ang paghingi ng password.",
   "err.lockNotAuthorized": "Na-unlock ang naka-encrypt na volume sa labas ng iyong session, kaya kailangan ng administrator para i-lock ito.",
   "err.lockUnmanaged": "Binuksan ng ibang app, gaya ng VeraCrypt, ang naka-encrypt na volume. Isara ito roon at subukang muli.",
-  "err.lvmActive": "May aktibong LVM volume pa ang naka-encrypt na volume (%1). I-deactivate ang mga ito at subukang muli."
+  "err.lvmActive": "May aktibong LVM volume pa ang naka-encrypt na volume (%1). I-deactivate ang mga ito at subukang muli.",
+  "err.locked": "Naka-encrypt at naka-lock ang volume na ito. I-unlock muna ito at subukang muli."
 }

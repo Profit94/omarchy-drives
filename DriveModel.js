@@ -133,8 +133,17 @@ function errorKey(reason) {
   var map = { "E:busy": "err.busy", "E:not-authorized": "err.notAuthorized",
               "E:mount-failed": "err.mountFailed", "E:not-device": "err.notDevice",
               "E:cancelled": "err.cancelled", "E:lock-not-authorized": "err.lockNotAuthorized",
-              "E:lock-unmanaged": "err.lockUnmanaged" }
+              "E:lock-unmanaged": "err.lockUnmanaged", "E:locked": "err.locked" }
   return map[r] ? { key: map[r], arg: "" } : null
+}
+
+// bin/drive-action asked Omarchy to prompt for a volume's password.
+function isUnlocking(reason) { return String(reason || "") === "E:unlocking" }
+
+// A locked encrypted volume: once unlocked, lsblk shows its cleartext device
+// on top, so the container is no longer a leaf and not listed as a part.
+function isLocked(part) {
+  return !!part && !part.mountpoint && (part.fstype === "crypto_LUKS" || part.fstype === "BitLocker")
 }
 
 function usageFraction(part) {
@@ -324,5 +333,5 @@ function validDevice(path) { return /^\/dev\/[A-Za-z0-9._-]+$/.test(String(path 
 
 if (typeof module !== "undefined") module.exports = {
   parseDrives: parseDrives, primaryPart: primaryPart, mountedParts: mountedParts,
-  formatBytes: formatBytes, usageFraction: usageFraction, diff: diff, validDevice: validDevice, kindOf: kindOf, errorKey: errorKey, usageLevel: usageLevel, parsePalette: parsePalette, levelPalette: levelPalette, hexToHsl: hexToHsl, stripLayout: stripLayout, notifyIconSvg: notifyIconSvg, notifyFillSteps: notifyFillSteps
+  formatBytes: formatBytes, usageFraction: usageFraction, diff: diff, validDevice: validDevice, kindOf: kindOf, errorKey: errorKey, isUnlocking: isUnlocking, isLocked: isLocked, usageLevel: usageLevel, parsePalette: parsePalette, levelPalette: levelPalette, hexToHsl: hexToHsl, stripLayout: stripLayout, notifyIconSvg: notifyIconSvg, notifyFillSteps: notifyFillSteps
 }

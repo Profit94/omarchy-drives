@@ -39,5 +39,6 @@
   "err.cancelled": "Parol so‘rovi bekor qilindi.",
   "err.lockNotAuthorized": "Shifrlangan hajm seansingizdan tashqarida ochilgan, shuning uchun uni qulflash uchun administrator kerak.",
   "err.lockUnmanaged": "Shifrlangan hajmni VeraCrypt kabi boshqa ilova ochgan. Uni o‘sha yerda yopib, qayta urinib ko‘ring.",
-  "err.lvmActive": "Shifrlangan hajmda hali faol LVM hajmlari bor (%1). Ularni o‘chirib, qayta urinib ko‘ring."
+  "err.lvmActive": "Shifrlangan hajmda hali faol LVM hajmlari bor (%1). Ularni o‘chirib, qayta urinib ko‘ring.",
+  "err.locked": "Bu hajm shifrlangan va qulflangan. Avval qulfini oching, so‘ng qayta urinib ko‘ring."
 }

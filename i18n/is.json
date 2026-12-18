@@ -39,5 +39,6 @@
   "err.cancelled": "Hætt var við beiðni um lykilorð.",
   "err.lockNotAuthorized": "Dulkóðaða bindið var opnað utan setunnar þinnar, svo það þarf kerfisstjóra til að læsa því.",
   "err.lockUnmanaged": "Annað forrit, eins og VeraCrypt, opnaði dulkóðaða bindið. Lokaðu því þar og reyndu aftur.",
-  "err.lvmActive": "Dulkóðaða bindið er enn með virk LVM-bindi (%1). Gerðu þau óvirk og reyndu aftur."
+  "err.lvmActive": "Dulkóðaða bindið er enn með virk LVM-bindi (%1). Gerðu þau óvirk og reyndu aftur.",
+  "err.locked": "Þetta bindi er dulkóðað og læst. Opnaðu það fyrst og reyndu svo aftur."
 }

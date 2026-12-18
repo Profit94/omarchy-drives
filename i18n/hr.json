@@ -40,5 +40,6 @@
   "err.cancelled": "Upit za lozinku je otkazan.",
   "err.lockNotAuthorized": "Šifrirani volumen otključan je izvan vaše sesije, pa njegovo zaključavanje zahtijeva administratora.",
   "err.lockUnmanaged": "Šifrirani volumen otvorila je druga aplikacija, poput VeraCrypta. Zatvorite ga ondje i pokušajte ponovno.",
-  "err.lvmActive": "Šifrirani volumen još ima aktivne LVM volumene (%1). Deaktivirajte ih i pokušajte ponovno."
+  "err.lvmActive": "Šifrirani volumen još ima aktivne LVM volumene (%1). Deaktivirajte ih i pokušajte ponovno.",
+  "err.locked": "Ovaj volumen je šifriran i zaključan. Najprije ga otključajte, zatim pokušajte ponovno."
 }

@@ -38,5 +38,6 @@
   "err.cancelled": "Permintaan kata laluan dibatalkan.",
   "err.lockNotAuthorized": "Volum tersulit dibuka di luar sesi anda, jadi menguncinya memerlukan pentadbir.",
   "err.lockUnmanaged": "Volum tersulit dibuka oleh aplikasi lain, seperti VeraCrypt. Tutupnya di sana dan cuba lagi.",
-  "err.lvmActive": "Volum tersulit masih mempunyai volum LVM aktif (%1). Nyahaktifkannya dan cuba lagi."
+  "err.lvmActive": "Volum tersulit masih mempunyai volum LVM aktif (%1). Nyahaktifkannya dan cuba lagi.",
+  "err.locked": "Volum ini tersulit dan dikunci. Buka kuncinya dahulu, kemudian cuba lagi."
 }

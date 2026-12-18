@@ -40,5 +40,6 @@
   "err.cancelled": "Solicitarea parolei a fost anulată.",
   "err.lockNotAuthorized": "Volumul criptat a fost deblocat în afara sesiunii tale, așa că blocarea lui necesită un administrator.",
   "err.lockUnmanaged": "Volumul criptat a fost deschis de altă aplicație, cum ar fi VeraCrypt. Închide-l acolo și încearcă din nou.",
-  "err.lvmActive": "Volumul criptat are încă volume LVM active (%1). Dezactivează-le și încearcă din nou."
+  "err.lvmActive": "Volumul criptat are încă volume LVM active (%1). Dezactivează-le și încearcă din nou.",
+  "err.locked": "Acest volum este criptat și blocat. Deblochează-l mai întâi, apoi încearcă din nou."
 }

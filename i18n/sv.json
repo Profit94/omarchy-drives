@@ -39,5 +39,6 @@
   "err.cancelled": "Lösenordsfrågan avbröts.",
   "err.lockNotAuthorized": "Den krypterade volymen låstes upp utanför din session, så det krävs en administratör för att låsa den.",
   "err.lockUnmanaged": "Den krypterade volymen öppnades av en annan app, till exempel VeraCrypt. Stäng den där och försök igen.",
-  "err.lvmActive": "Den krypterade volymen har fortfarande aktiva LVM-volymer (%1). Inaktivera dem och försök igen."
+  "err.lvmActive": "Den krypterade volymen har fortfarande aktiva LVM-volymer (%1). Inaktivera dem och försök igen.",
+  "err.locked": "Den här volymen är krypterad och låst. Lås upp den först och försök igen."
 }

@@ -3,8 +3,9 @@
 # Prints a mount point on success where one applies. On failure, stderr gets an
 # error code the panel translates (E:busy, E:busy-by:<apps>, E:not-authorized,
 # E:mount-failed, E:not-device, E:cancelled, E:lock-not-authorized,
-# E:lock-unmanaged, E:lvm-active:<volumes>), or the system's own message
-# otherwise.
+# E:lock-unmanaged, E:lvm-active:<volumes>, E:locked), or the system's own
+# message otherwise. E:unlocking is not a failure: Omarchy is asking for the
+# volume's password, and its automounter mounts the volume once unlocked.
 set -uo pipefail
 action=${1:-}
 dev=${2:-}
@@ -23,17 +24,45 @@ reason() {
   esac
 }
 
+# An encrypted container udisks can unlock with a password.
+is_encrypted() {
+  local fs; fs=$(lsblk -dno FSTYPE -- "$1" 2>/dev/null)
+  [[ $fs == crypto_LUKS || $fs == BitLocker ]]
+}
+
+# The unlocked (cleartext) device on a container, "" while it is locked.
+cleartext_of() {
+  lsblk -nrpo NAME,TYPE -- "$1" 2>/dev/null | awk '$2 == "crypt" { print $1; exit }'
+}
+
 # Mount if needed and print the mount point. udiskie mounts new drives too,
 # so a failed mount is checked again in case it just won that race.
+# A locked encrypted volume can't be mounted until it is unlocked: Omarchy's
+# own password prompt (omarchy-drive-unlock, which tries a keyfile first) is
+# asked to unlock it, and its automounter mounts it after that.
 ensure_mounted() {
-  local mp; mp=$(mountpoint_of "$1")
+  local node=$1
+  if is_encrypted "$node"; then
+    local clear; clear=$(cleartext_of "$node")
+    if [[ -z $clear ]]; then
+      if command -v omarchy-drive-unlock >/dev/null 2>&1; then
+        setsid -f omarchy-drive-unlock "$node" >/dev/null 2>&1 </dev/null
+        echo "E:unlocking" >&2
+      else
+        echo "E:locked" >&2
+      fi
+      return 1
+    fi
+    node=$clear
+  fi
+  local mp; mp=$(mountpoint_of "$node")
   if [[ -z $mp ]]; then
     local out
-    if ! out=$(udisksctl mount -b "$1" 2>&1); then
-      sleep 0.15; mp=$(mountpoint_of "$1")
+    if ! out=$(udisksctl mount -b "$node" 2>&1); then
+      sleep 0.15; mp=$(mountpoint_of "$node")
       [[ -n $mp ]] || { reason "$out" >&2; return 1; }
     fi
-    mp=$(mountpoint_of "$1")
+    mp=$(mountpoint_of "$node")
   fi
   [[ -n $mp ]] || { echo "E:mount-failed" >&2; return 1; }
   printf '%s\n' "$mp"

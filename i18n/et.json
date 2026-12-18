@@ -39,5 +39,6 @@
   "err.cancelled": "Paroolipäring tühistati.",
   "err.lockNotAuthorized": "Krüptitud köide avati väljaspool sinu seanssi, seega selle lukustamiseks on vaja administraatorit.",
   "err.lockUnmanaged": "Krüptitud köite avas teine rakendus, näiteks VeraCrypt. Sulge see seal ja proovi uuesti.",
-  "err.lvmActive": "Krüptitud köites on veel aktiivseid LVM-köiteid (%1). Deaktiveeri need ja proovi uuesti."
+  "err.lvmActive": "Krüptitud köites on veel aktiivseid LVM-köiteid (%1). Deaktiveeri need ja proovi uuesti.",
+  "err.locked": "See köide on krüptitud ja lukus. Ava see esmalt ja proovi uuesti."
 }

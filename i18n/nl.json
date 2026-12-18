@@ -39,5 +39,6 @@
   "err.cancelled": "Het wachtwoordverzoek is geannuleerd.",
   "err.lockNotAuthorized": "Het versleutelde volume is buiten je sessie ontgrendeld, dus vergrendelen vereist een beheerder.",
   "err.lockUnmanaged": "Het versleutelde volume is geopend door een andere app, zoals VeraCrypt. Sluit het daar en probeer het opnieuw.",
-  "err.lvmActive": "Het versleutelde volume heeft nog actieve LVM-volumes (%1). Deactiveer ze en probeer het opnieuw."
+  "err.lvmActive": "Het versleutelde volume heeft nog actieve LVM-volumes (%1). Deactiveer ze en probeer het opnieuw.",
+  "err.locked": "Dit volume is versleuteld en vergrendeld. Ontgrendel het eerst en probeer het opnieuw."
 }

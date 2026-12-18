@@ -40,5 +40,6 @@
   "err.cancelled": "S'ha cancel·lat la sol·licitud de contrasenya.",
   "err.lockNotAuthorized": "El volum xifrat es va desbloquejar fora de la teva sessió, així que per bloquejar-lo cal un administrador.",
   "err.lockUnmanaged": "El volum xifrat l'ha obert una altra aplicació, com ara VeraCrypt. Tanca'l allà i torna-ho a provar.",
-  "err.lvmActive": "El volum xifrat encara té volums LVM actius (%1). Desactiva'ls i torna-ho a provar."
+  "err.lvmActive": "El volum xifrat encara té volums LVM actius (%1). Desactiva'ls i torna-ho a provar.",
+  "err.locked": "Aquest volum està xifrat i bloquejat. Desbloqueja'l primer i torna-ho a provar."
 }

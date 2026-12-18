@@ -38,5 +38,6 @@
   "err.cancelled": "密碼要求已取消。",
   "err.lockNotAuthorized": "此加密磁碟區是在你的工作階段之外解鎖的，因此鎖定它需要管理員權限。",
   "err.lockUnmanaged": "此加密磁碟區已被其他應用程式（如 VeraCrypt）開啟。請在那裡關閉後再試一次。",
-  "err.lvmActive": "此加密磁碟區仍有作用中的 LVM 磁碟區（%1）。請停用後再試一次。"
+  "err.lvmActive": "此加密磁碟區仍有作用中的 LVM 磁碟區（%1）。請停用後再試一次。",
+  "err.locked": "此磁碟區已加密並鎖定。請先解鎖，然後再試一次。"
 }

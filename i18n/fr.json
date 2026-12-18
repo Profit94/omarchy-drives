@@ -40,5 +40,6 @@
   "err.cancelled": "La demande de mot de passe a été annulée.",
   "err.lockNotAuthorized": "Le volume chiffré a été déverrouillé hors de votre session, son verrouillage nécessite donc un administrateur.",
   "err.lockUnmanaged": "Le volume chiffré a été ouvert par une autre application, comme VeraCrypt. Fermez-le là-bas et réessayez.",
-  "err.lvmActive": "Le volume chiffré contient encore des volumes LVM actifs (%1). Désactivez-les et réessayez."
+  "err.lvmActive": "Le volume chiffré contient encore des volumes LVM actifs (%1). Désactivez-les et réessayez.",
+  "err.locked": "Ce volume est chiffré et verrouillé. Déverrouillez-le d'abord, puis réessayez."
 }

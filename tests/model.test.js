@@ -112,3 +112,22 @@ console.log("ok")
   assert.deepStrictEqual(M.parseDrives(btrfs).map(d => d.name), ["sdc"])
   console.log("system disks ok")
 }
+// locked encrypted volumes go to Omarchy's password prompt
+{
+  assert.ok(M.isUnlocking("E:unlocking"))
+  assert.ok(!M.isUnlocking("E:locked"))
+  assert.strictEqual(M.errorKey("E:locked").key, "err.locked")
+  assert.ok(M.isLocked({ fstype: "crypto_LUKS", mountpoint: "" }))
+  assert.ok(M.isLocked({ fstype: "BitLocker", mountpoint: "" }))
+  assert.ok(!M.isLocked({ fstype: "ext4", mountpoint: "" }))
+  const locked = M.parseDrives(JSON.stringify({ blockdevices: [
+    { name: "sdc", path: "/dev/sdc", type: "disk", tran: "usb", rm: true, hotplug: true, size: 32e9,
+      children: [{ name: "sdc1", path: "/dev/sdc1", type: "part", fstype: "crypto_LUKS", size: 32e9 }] }] }))
+  assert.ok(M.isLocked(locked[0].parts[0]))
+  const open = M.parseDrives(JSON.stringify({ blockdevices: [
+    { name: "sdc", path: "/dev/sdc", type: "disk", tran: "usb", rm: true, hotplug: true, size: 32e9,
+      children: [{ name: "sdc1", path: "/dev/sdc1", type: "part", fstype: "crypto_LUKS", size: 32e9,
+        children: [{ name: "luks-1", path: "/dev/mapper/luks-1", type: "crypt", fstype: "ext4", size: 32e9 }] }] }] }))
+  assert.deepStrictEqual(open[0].parts.map(p => p.name), ["luks-1"])
+  console.log("locked volumes ok")
+}

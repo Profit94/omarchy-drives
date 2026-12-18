@@ -1,6 +1,6 @@
-// node tests/eject.test.js — bin/drive-action's eject against fake lsblk and
-// udisksctl, so encrypted (LUKS, VeraCrypt, LVM-in-LUKS) drives can be
-// checked without one attached. The fakes keep a device tree in a JSON file:
+// node tests/drive-action.test.js — bin/drive-action against fake lsblk,
+// udisksctl and omarchy-drive-unlock, so encrypted (LUKS, VeraCrypt,
+// LVM-in-LUKS) drives can be checked without one attached. The fakes keep a device tree in a JSON file:
 // unmount clears a mount point, lock removes the mappings above a container,
 // and power-off refuses a disk that still has an open crypt mapping, as the
 // real udisks does.
@@ -40,8 +40,10 @@ for (let i = 0; i < args.length; i++) {
 }
 const dev = args[args.length - 1]
 const field = (d, c) => c === "NAME" ? (full ? d.name : path.basename(d.name))
-  : c === "TYPE" ? d.type : c === "PKNAME" ? (d.pk || "") : c === "MOUNTPOINT" ? (d.mp || "") : ""
-for (const d of under(dev, true)) console.log(cols.map(c => field(d, c)).join(raw ? " " : "  "))
+  : c === "TYPE" ? d.type : c === "PKNAME" ? (d.pk || "") : c === "MOUNTPOINT" ? (d.mp || "")
+  : c === "FSTYPE" ? (d.fs || "") : ""
+const only = args.some(a => /^-[a-z]*d/.test(a))
+for (const d of only ? [byName(dev)].filter(Boolean) : under(dev, true)) console.log(cols.map(c => field(d, c)).join(raw ? " " : "  "))
 `, { mode: 0o755 })
 
 fs.writeFileSync(path.join(bin, "udisksctl"), `#!/usr/bin/env node
@@ -52,6 +54,7 @@ st.log.push(verb + " " + dev); save()
 const fail = (st.fail[verb] || {})[dev]
 if (fail) { console.error(fail); process.exit(1) }
 if (verb === "unmount") byName(dev).mp = ""
+if (verb === "mount") byName(dev).mp = "/run/media/u/" + path.basename(dev)
 if (verb === "lock") { const gone = under(dev, false).map(d => d.name); st.devices = st.devices.filter(d => !gone.includes(d.name)) }
 if (verb === "power-off") {
   if (under(dev, true).some(d => d.type === "crypt")) { console.error("Error powering off drive: The drive in use: Device " + dev + " is in use"); process.exit(1) }
@@ -60,15 +63,38 @@ if (verb === "power-off") {
 save()
 `, { mode: 0o755 })
 
-function eject(devices, fail) {
+// Stands in for Omarchy's password prompt; logs that it was asked.
+fs.writeFileSync(path.join(bin, "omarchy-drive-unlock"), `#!/usr/bin/env node
+require("fs").appendFileSync(process.env.FAKE_STATE + ".unlock", process.argv[2] + "\\n")
+`, { mode: 0o755 })
+// The same tools without omarchy-drive-unlock, as on an older Omarchy, and
+// with nothing from the real PATH that could pop a real prompt.
+const binNoUnlock = path.join(work, "bin-no-unlock")
+fs.mkdirSync(binNoUnlock)
+for (const t of ["lsblk", "udisksctl"]) fs.symlinkSync(path.join(bin, t), path.join(binNoUnlock, t))
+// ...plus only the system tools the locked-volume path needs. omarchy-drive-unlock
+// lives in /usr/bin too, so that test must not see /usr/bin at all.
+const which = t => spawnSync("bash", ["-c", "command -v " + t], { encoding: "utf8" }).stdout.trim()
+for (const t of ["awk", "node"]) fs.symlinkSync(which(t), path.join(binNoUnlock, t))
+const bash = which("bash")
+const sysPath = "/usr/bin:/bin"
+
+function act(action, dev, devices, opts) {
+  opts = opts || {}
   const state = path.join(work, "state.json")
-  fs.writeFileSync(state, JSON.stringify({ devices, log: [], fail: fail || {} }))
-  const r = spawnSync("bash", [script, "eject", "/dev/sda"], {
-    encoding: "utf8", env: Object.assign({}, process.env, { PATH: bin + ":" + process.env.PATH, FAKE_STATE: state })
+  fs.rmSync(state + ".unlock", { force: true })
+  fs.writeFileSync(state, JSON.stringify({ devices, log: [], fail: opts.fail || {} }))
+  const r = spawnSync(bash, [script, action, dev], {
+    encoding: "utf8", env: Object.assign({}, process.env, {
+      PATH: opts.noUnlock ? binNoUnlock : bin + ":" + sysPath, FAKE_STATE: state })
   })
+  // The prompt is started detached; give it a moment to log.
+  for (let i = 0; i < 20 && opts.waitUnlock && !fs.existsSync(state + ".unlock"); i++) spawnSync("sleep", ["0.05"])
   const st = JSON.parse(fs.readFileSync(state, "utf8"))
-  return { ok: r.status === 0, err: r.stderr.trim(), log: st.log, left: st.devices.map(d => d.name) }
+  const unlock = fs.existsSync(state + ".unlock") ? fs.readFileSync(state + ".unlock", "utf8").trim().split("\n") : []
+  return { ok: r.status === 0, out: r.stdout.trim(), err: r.stderr.trim(), log: st.log, unlock: unlock, left: st.devices.map(d => d.name) }
 }
+const eject = (devices, fail) => act("eject", "/dev/sda", devices, { fail: fail })
 
 const disk = { name: "/dev/sda", type: "disk" }
 const part = (n, extra) => Object.assign({ name: "/dev/" + n, type: "part", pk: "/dev/sda" }, extra)
@@ -140,5 +166,35 @@ const luks = () => [disk, part("sda2"), crypt("luks-abc", "/dev/sda2", "/run/med
   assert.strictEqual(r.err, "E:lvm-active:vg-root")
 }
 
+// Mounting a locked LUKS volume asks Omarchy's password prompt instead of
+// handing udisks something it can't mount.
+{
+  const r = act("mount", "/dev/sda2", [disk, part("sda2", { fs: "crypto_LUKS" })], { waitUnlock: true })
+  assert.ok(!r.ok)
+  assert.strictEqual(r.err, "E:unlocking")
+  assert.deepStrictEqual(r.unlock, ["/dev/sda2"])
+  assert.deepStrictEqual(r.log, [])
+}
+// Without Omarchy's prompt, say it is locked.
+{
+  const r = act("open", "/dev/sda2", [disk, part("sda2", { fs: "BitLocker" })], { noUnlock: true })
+  assert.strictEqual(r.err, "E:locked")
+  assert.deepStrictEqual(r.log, [])
+}
+// Unlocked but not mounted: the cleartext device is mounted.
+{
+  const r = act("mount", "/dev/sda2", [disk, part("sda2", { fs: "crypto_LUKS" }), crypt("luks-abc", "/dev/sda2")])
+  assert.ok(r.ok, r.err)
+  assert.deepStrictEqual(r.log, ["mount /dev/mapper/luks-abc"])
+  assert.strictEqual(r.out, "/run/media/u/luks-abc")
+  assert.deepStrictEqual(r.unlock, [])
+}
+// A plain filesystem mounts as before.
+{
+  const r = act("mount", "/dev/sda1", [disk, part("sda1", { fs: "exfat" })])
+  assert.ok(r.ok, r.err)
+  assert.deepStrictEqual(r.log, ["mount /dev/sda1"])
+}
+
 fs.rmSync(work, { recursive: true, force: true })
-console.log("eject tests passed")
+console.log("drive-action tests passed")

@@ -40,5 +40,6 @@
   "err.cancelled": "Výzva na zadanie hesla bola zrušená.",
   "err.lockNotAuthorized": "Šifrovaný zväzok bol odomknutý mimo vašej relácie, takže jeho zamknutie vyžaduje správcu.",
   "err.lockUnmanaged": "Šifrovaný zväzok otvorila iná aplikácia, napríklad VeraCrypt. Zatvorte ho tam a skúste to znova.",
-  "err.lvmActive": "Šifrovaný zväzok má stále aktívne zväzky LVM (%1). Deaktivujte ich a skúste to znova."
+  "err.lvmActive": "Šifrovaný zväzok má stále aktívne zväzky LVM (%1). Deaktivujte ich a skúste to znova.",
+  "err.locked": "Tento zväzok je šifrovaný a zamknutý. Najprv ho odomknite a skúste to znova."
 }

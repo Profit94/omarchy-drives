@@ -38,5 +38,6 @@
   "err.cancelled": "Permintaan kata sandi dibatalkan.",
   "err.lockNotAuthorized": "Volume terenkripsi dibuka di luar sesi Anda, jadi menguncinya memerlukan administrator.",
   "err.lockUnmanaged": "Volume terenkripsi dibuka oleh aplikasi lain, seperti VeraCrypt. Tutup di sana lalu coba lagi.",
-  "err.lvmActive": "Volume terenkripsi masih memiliki volume LVM aktif (%1). Nonaktifkan lalu coba lagi."
+  "err.lvmActive": "Volume terenkripsi masih memiliki volume LVM aktif (%1). Nonaktifkan lalu coba lagi.",
+  "err.locked": "Volume ini terenkripsi dan terkunci. Buka kuncinya dulu, lalu coba lagi."
 }

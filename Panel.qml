@@ -27,6 +27,9 @@ Panel {
   property var recent: ({})
   // disk name -> true while being removed, or after removal succeeded
   property var ejecting: ({})
+  // disk name -> { at, open } while Omarchy asks for an encrypted volume's
+  // password; `open` opens it in the file manager once it is mounted.
+  property var unlocking: ({})
   // Plays the busy animation without touching a drive (IPC `preview`).
   property bool previewBusy: false
   Timer { id: previewTimer; onTriggered: root.previewBusy = false }
@@ -147,6 +150,16 @@ Panel {
       // Fallback when the immediate open could not mount (say, an encrypted
       // drive udiskie unlocks): open it once a mount shows up.
       change.newMounts.forEach(function(m) {
+        // An encrypted volume unlocked at Omarchy's password prompt.
+        var u = unlocking[m.drive.name]
+        if (u) {
+          unlocking = withKey(unlocking, m.drive.name, undefined)
+          if (u.open && now - u.at < 120000) {
+            recent = withKey(recent, m.drive.name, undefined)
+            Quickshell.execDetached(["gio", "open", m.part.mountpoint])
+            return
+          }
+        }
         var since = recent[m.drive.name]
         if (typeof since !== "number" || now - since > 30000) return
         // One window per attached drive.
@@ -223,7 +236,8 @@ Panel {
     var part = DriveModel.primaryPart(d)
     if (!part) return
     recent = withKey(recent, d.name, "opening")
-    run("open", part.path, function(ok) {
+    run("open", part.path, function(ok, _, reason) {
+      if (DriveModel.isUnlocking(reason)) root.awaitUnlock(d, true)
       recent = withKey(recent, d.name, ok ? undefined : Date.now())
       root.refresh()
     })
@@ -402,9 +416,18 @@ Panel {
   // A whole sentence per action ("failed.eject"), never glued from parts,
   // and the script's error code turned into a translated reason.
   function failed(action, d, reason) {
+    // Not a failure: Omarchy's password prompt is up for an encrypted volume.
+    if (DriveModel.isUnlocking(reason)) { awaitUnlock(d, action === "open"); return }
     var e = DriveModel.errorKey(reason)
     var why = e ? strings.t(e.key).arg(e.arg) : String(reason || "")
     notify(strings.t("failed." + action).arg(d.title), why, notifyIcon("warning", d), "critical")
+  }
+
+  // The panel gets out of the way so the centred password prompt has the
+  // keyboard; the volume is mounted by Omarchy once it is unlocked.
+  function awaitUnlock(d, thenOpen) {
+    unlocking = withKey(unlocking, d.name, { at: Date.now(), open: thenOpen })
+    if (opened) close()
   }
 
   function openDrive(d, inTerminal) {
@@ -427,6 +450,7 @@ Panel {
   function toggleMount(d, part) {
     recent = withKey(recent, d.name, undefined)
     var verb = part.mountpoint ? "unmount" : "mount"
+    if (DriveModel.isLocked(part)) close()
     run(verb, part.path, function(ok, _, reason) {
       if (!ok) failed(verb, d, reason)
       root.refresh()

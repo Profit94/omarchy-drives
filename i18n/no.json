@@ -39,5 +39,6 @@
   "err.cancelled": "Passordforespørselen ble avbrutt.",
   "err.lockNotAuthorized": "Det krypterte volumet ble låst opp utenfor økten din, så det trengs en administrator for å låse det.",
   "err.lockUnmanaged": "Det krypterte volumet ble åpnet av en annen app, for eksempel VeraCrypt. Lukk det der og prøv igjen.",
-  "err.lvmActive": "Det krypterte volumet har fortsatt aktive LVM-volumer (%1). Deaktiver dem og prøv igjen."
+  "err.lvmActive": "Det krypterte volumet har fortsatt aktive LVM-volumer (%1). Deaktiver dem og prøv igjen.",
+  "err.locked": "Dette volumet er kryptert og låst. Lås det opp først, og prøv igjen."
 }

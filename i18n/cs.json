@@ -40,5 +40,6 @@
   "err.cancelled": "Výzva k zadání hesla byla zrušena.",
   "err.lockNotAuthorized": "Šifrovaný svazek byl odemčen mimo vaši relaci, takže jeho zamčení vyžaduje správce.",
   "err.lockUnmanaged": "Šifrovaný svazek otevřela jiná aplikace, například VeraCrypt. Zavřete ho tam a zkuste to znovu.",
-  "err.lvmActive": "Šifrovaný svazek má stále aktivní svazky LVM (%1). Deaktivujte je a zkuste to znovu."
+  "err.lvmActive": "Šifrovaný svazek má stále aktivní svazky LVM (%1). Deaktivujte je a zkuste to znovu.",
+  "err.locked": "Tento svazek je šifrovaný a zamčený. Nejprve ho odemkněte a zkuste to znovu."
 }
